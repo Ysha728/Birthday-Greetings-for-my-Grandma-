@@ -26,30 +26,28 @@ figure{margin:0 0 1.2rem;background:var(--card);padding:.7rem}figure div{aspect-
 .hide{display:none}.c{position:fixed;top:-1rem;width:.6rem;height:1rem;pointer-events:none;animation:d 3s linear forwards}@keyframes d{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.c{display:none}}
 </style></head><body>
-<div id="open"><h1>Nay, may sulat ka!</h1><button class="env" id="env" aria-label="Buksan ang sulat"><span>♥</span></button><p>Pindutin ang envelope para buksan.</p></div>
+<div id="open"><h1>A letter for my beautiful grandma!</h1><button class="env" id="env" aria-label="Buksan ang sulat"><span>♥</span></button><p>Pindutin ang envelope para buksan.</p></div>
 <main class="hide" id="main">
 <h1>Happy Birthday, Nanay!</h1>
 <section class="letter">
 <p>Nay,</p>
-<p>Di ako magaling sa ganito, pero birthday mo, so ita-try ko.</p>
-<p>Ako ang first apo mong babae, so feeling ko may special seat ako sa puso mo. (Wag mo nang i-deny, Nay.) Lola kita, pero Nanay ang tawag ko sa’yo, at bagay na bagay.</p>
-<p>Thank you sa pag-aalaga, sa pagtatanong kung kumain na ako, at kahit sa sermon. Ngayon ko lang mas naiintindihan na love mo pala yun.</p>
-<p>Sorry kung minsan makulit ako o busy. Hindi ibig sabihin nun na nakakalimutan kita. Dala-dala ko lahat ng tinuro mo.</p>
-<p>Please alagaan mo sarili mo. Gusto ko pa ng maraming birthdays, kwentuhan, at kainan kasama ka.</p>
-<p>Love na love kita, sobra.<br>Ang iyong panganay na apong babae</p>
+<p>Hi nanay first of all po happy happy birthday po sainyo .</p>
+<p>Pasensiya na po hindi maka uwi diyan pero po ang wish ko lang po ay may God bless you more po and syempre good health and more birthdays to come. Love na love po kita!.</p>
+<p>Thank you po sa pag mamahal at mya payong ibinibigay niyo samin nay stay healthy and happy nanay promise po next time visit po ulit ako sainyo .</p>
+<p>Sorry kung minsan sobrang busy po pero hindi po ibig sabihin nun na nakakalimutan ko na kayo miss ko na po kayo nanay.</p>
+<p> please take care of yourselves nanay ingat po kayo diyan lahi ni tatay pasensiya na po malayo kami.</p>
+<p>mahal na mahal ko po kayo sobra happy birthday po ulit nanay 🎂🥳🎈<br>Ang inyong first born apo Trisha</p>
 </section>
 <section><h2>Bakit love kita, Nay</h2><p>Pindutin ang bawat card.</p><div class="grid" id="cards"></div></section>
-<section><h2>Mga litrato natin</h2>
-<figure><div>Litrato 1</div><figcaption>Ang pinakamagandang Nanay</figcaption></figure>
-<figure><div>Litrato 2</div><figcaption>Ako at ang favorite kong lola</figcaption></figure>
-<figure><div>Litrato 3</div><figcaption>Family time, the best time</figcaption></figure></section>
+<section><h2>Picture with my nanay</h2>
+<figure><div>Pic with nanay.png</div><figcaption>💜💜💜</figcaption></figure></section>
 <section><h2>Mag-wish ka, Nay!</h2><p id="msg">Pindutin ang mga kandila para hipan.</p><div class="candles" id="candles"></div><div class="cake"></div></section>
-<section class="letter hide" id="last"><h2>Surprise!</h2><p>May isa pa akong regalo: isang mahigpit na yakap at isang date tayong dalawa. Ikaw ang pipili kung saan kakain. Singilin mo ako, ha? ❤️</p></section>
+<section class="letter hide" id="last"><h2>Surprise!</h2><p>May isa pa akong regalo: isang mahigpit na yakap for my loving nanay hehe ❤️</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 function party(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='c';c.style.cssText=`left:${Math.random()*100}vw;background:${['#b4233c','#f2a33a','#2f6b4f','#8a4b9e'][i%4]};animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4500)}}
 $('env').onclick=()=>{$('open').className='hide';$('main').className='';scrollTo(0,0);party()};
-[['Ang luto mo','Walang tatalo. Kahit simple, lasang bahay.'],['Ang alaga mo','Lagi mong inuuna kami bago sarili mo.'],['Ang sermon mo','Mahaba, pero puno ng love.'],['Ikaw mismo','Kasi ikaw ang Nanay ko, at wala kang katulad.']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.textContent=a;k.onclick=()=>{const on=k.classList.toggle('on');k.textContent=on?b:a};$('cards').append(k)});
+[['Ang luto mo',miss ko na luto niyo nanay haha.'],['Ang alaga mo','thank you sa pag aalaga nanay.'],['Ang sermon mo','Mahaba man, pero puno ng love.'],['Ikaw mismo','Kasi ikaw ang Nanay ko, at wala kang katulad.']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.textContent=a;k.onclick=()=>{const on=k.classList.toggle('on');k.textContent=on?b:a};$('cards').append(k)});
 for(let i=0;i<5;i++){const k=document.createElement('button');k.className='candle';k.setAttribute('aria-label','Hipan ang kandila '+(i+1));k.innerHTML='<b>🔥</b><i></i>';k.onclick=()=>{k.classList.add('off');k.disabled=true;if(!document.querySelector('.candle:not(.off)')){$('msg').textContent='Yehey! Sana matupad ang wish mo.';$('last').classList.remove('hide');party()}};$('candles').append(k)}
 </script></body></html>
