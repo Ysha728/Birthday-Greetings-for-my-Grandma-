@@ -40,7 +40,7 @@ figure{margin:0 0 1.2rem;background:var(--card);padding:.7rem}figure div{aspect-
 </section>
 <section><h2>Bakit love kita, Nay</h2><p>Pindutin ang bawat card.</p><div class="grid" id="cards"></div></section>
 <section><h2>Picture with my nanay</h2>
-<figure><div>Pic with nanay.png.jpg</div><figcaption>💜💜💜</figcaption></figure></section>
+<figure><div><img src="Pic%20with%20nanay.png.jpg" style="width:100%;height:100%;object-fit:cover"></div><figcaption>💜💜💜</figcaption></figure></section>
 <section><h2>Mag-wish ka, Nay!</h2><p id="msg">Pindutin ang mga kandila para hipan.</p><div class="candles" id="candles"></div><div class="cake"></div></section>
 <section class="letter hide" id="last"><h2>Surprise!</h2><p>May isa pa akong regalo: isang mahigpit na yakap for my loving nanay hehe ❤️</p></section>
 </main>
@@ -48,6 +48,6 @@ figure{margin:0 0 1.2rem;background:var(--card);padding:.7rem}figure div{aspect-
 const $=id=>document.getElementById(id);
 function party(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='c';c.style.cssText=`left:${Math.random()*100}vw;background:${['#b4233c','#f2a33a','#2f6b4f','#8a4b9e'][i%4]};animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4500)}}
 $('env').onclick=()=>{$('open').className='hide';$('main').className='';scrollTo(0,0);party()};
-[['Ang luto mo',miss ko na luto niyo nanay haha.'],['Ang alaga mo','thank you sa pag aalaga nanay.'],['Ang sermon mo','Mahaba man, pero puno ng love.'],['Ikaw mismo','Kasi ikaw ang Nanay ko, at wala kang katulad.']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.textContent=a;k.onclick=()=>{const on=k.classList.toggle('on');k.textContent=on?b:a};$('cards').append(k)});
+[['Ang luto mo','miss ko na luto niyo nanay haha.'],['Ang alaga mo','thank you sa pag aalaga nanay.'],['Ang sermon mo','Mahaba man, pero puno ng love.'],['Ikaw mismo','Kasi ikaw ang Nanay ko, at wala kang katulad.']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.textContent=a;k.onclick=()=>{const on=k.classList.toggle('on');k.textContent=on?b:a};$('cards').append(k)});
 for(let i=0;i<5;i++){const k=document.createElement('button');k.className='candle';k.setAttribute('aria-label','Hipan ang kandila '+(i+1));k.innerHTML='<b>🔥</b><i></i>';k.onclick=()=>{k.classList.add('off');k.disabled=true;if(!document.querySelector('.candle:not(.off)')){$('msg').textContent='Yehey! Sana matupad ang wish mo.';$('last').classList.remove('hide');party()}};$('candles').append(k)}
 </script></body></html>
